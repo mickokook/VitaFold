@@ -1,0 +1,26 @@
+{
+  "name": "@vitafold/render",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@vitafold/layout-engine": "workspace:*",
+    "@vitafold/resume-schema": "workspace:*",
+    "@vitafold/template-renderer": "workspace:*",
+    "fastify": "^5.6.0",
+    "pdf-parse": "^1.1.1",
+    "playwright": "^1.55.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.1",
+    "@types/pdf-parse": "^1.1.5",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.3"
+  }
+}

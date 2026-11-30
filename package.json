@@ -1,0 +1,20 @@
+{
+  "name": "vitafold",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.29.3",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @vitafold/web --filter @vitafold/render dev",
+    "dev:api": "python -m uvicorn app.main:app --reload --port 3001 --app-dir apps/api",
+    "build": "pnpm --filter \"./packages/*\" -r build && pnpm --filter @vitafold/render build && pnpm --filter @vitafold/web build",
+    "typecheck": "pnpm -r typecheck",
+    "start": "python -m uvicorn app.main:app --port 3001 --app-dir apps/api",
+    "docker:up": "docker compose up --build -d",
+    "docker:up:s3": "docker compose --profile s3 -f docker-compose.yml -f docker-compose.s3.yml up --build -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f api web"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

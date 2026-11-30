@@ -1,0 +1,12 @@
+/plans/
+node_modules/
+**/dist/
+**/.turbo/
+**/__pycache__/
+/.data/
+.env
+.env.local
+*.log
+*.tsbuildinfo
+.DS_Store
+

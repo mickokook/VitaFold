@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f5">
+    <title>VitaFold | 简历编辑器</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="VitaFold 工作区">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VitaFold</span>
+      </a>
+      <div class="topbar-divider" aria-hidden="true"></div>
+      <div class="document-title">
+        <span class="eyebrow">投递版本</span>
+        <strong>产品经理 · 云平台</strong>
+      </div>
+      <div class="topbar-actions">
+        <span class="save-state" id="save-status" role="status">演示内容</span>
+        <button class="button-secondary reset-button" id="reset-button" type="button" title="恢复演示内容">恢复演示</button>
+        <button class="button-primary" id="export-button" type="button" title="打印或保存为 PDF" disabled>
+          <span aria-hidden="true">↓</span> 导出 PDF
+        </button>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="sidebar-label">工作区</div>
+        <nav class="main-nav">
+          <a class="nav-item active" href="#editor" aria-current="page"><span class="nav-mark" aria-hidden="true">▤</span> 简历编辑器</a>
+          <a class="nav-item" href="#versions"><span class="nav-mark" aria-hidden="true">◷</span> 投递版本 <span class="nav-count">3</span></a>
+          <a class="nav-item" href="#library"><span class="nav-mark" aria-hidden="true">▦</span> 经历资料库</a>
+        </nav>
+        <div class="sidebar-label sidebar-spaced">最近编辑</div>
+        <a class="recent-document" href="#editor">
+          <span class="recent-dot"></span>
+          <span><strong>产品经理</strong><small>云平台 · 今天</small></span>
+        </a>
+        <a class="recent-document" href="#editor">
+          <span class="recent-dot muted-dot"></span>
+          <span><strong>增长产品经理</strong><small>消费科技 · 11 月 18 日</small></span>
+        </a>
+        <div class="sidebar-account">
+          <span class="account-avatar" aria-hidden="true">林</span>
+          <span class="account-copy"><strong>林知夏</strong><small>本地原型</small></span>
+          <span class="account-menu" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main id="editor" class="main-content">
+        <div class="page-heading">
+          <div>
+            <div class="breadcrumbs"><span>投递版本</span><span aria-hidden="true">/</span><span>云平台</span></div>
+            <h1>产品经理</h1>
+            <p class="heading-subtitle">根据岗位整理重点，完整经历仍保留在资料库中。</p>
+          </div>
+          <button class="button-secondary add-section-button" id="add-section-button" type="button"><span aria-hidden="true">+</span> 添加模块</button>
+        </div>
+
+        <div class="editor-grid">
+          <section class="modules-panel" aria-labelledby="modules-heading">
+            <div class="panel-heading">
+              <div><h2 id="modules-heading">内容模块</h2><p>调整顺序，按岗位取舍</p></div>
+              <span class="module-count" id="module-count">0</span>
+            </div>
+            <ol class="module-list" id="module-list" aria-label="简历模块顺序"></ol>
+            <div class="panel-footnote">
+              <span class="note-mark" aria-hidden="true">i</span>
+              <span>隐藏的内容仍保存在完整经历中。</span>
+            </div>
+          </section>
+
+          <section class="preview-panel" aria-labelledby="preview-heading">
+            <div class="preview-toolbar">
+              <div class="preview-label"><span class="live-dot" aria-hidden="true"></span><h2 id="preview-heading">页面预览</h2></div>
+              <div class="preview-toolbar-right">
+                <span class="page-status" id="page-status" data-state="checking">检查中</span>
+                <span class="page-number">A4 · 1 页</span>
+              </div>
+            </div>
+            <div class="page-viewport">
+              <article class="resume-sheet" id="resume-sheet" data-theme="forest" data-template="standard" aria-label="一页简历预览">
+                <header class="resume-header">
+                  <div class="resume-identity">
+                    <h2 class="profile-name" contenteditable="true" spellcheck="false" data-profile-field="name" aria-label="姓名">林知夏</h2>
+                    <p class="profile-role" contenteditable="true" spellcheck="false" data-profile-field="role" aria-label="求职方向">产品经理 <span class="role-divider">/</span> B2B SaaS</p>
+                  </div>
+                  <div class="resume-monogram" aria-hidden="true">LX</div>
+                  <div class="contact-list">
+                    <span contenteditable="true" spellcheck="false" data-profile-field="email">lin.zhixia@email.com</span>
+                    <span contenteditable="true" spellcheck="false" data-profile-field="phone">+86 138 0000 2468</span>
+                    <span contenteditable="true" spellcheck="false" data-profile-field="location">上海 · 可远程</span>
+                  </div>
+                </header>
+                <div class="resume-rule"><span></span></div>
+                <div class="resume-content" id="resume-content" aria-live="polite"></div>
+                <footer class="resume-footer"><span>VitaFold <i aria-hidden="true">·</i> Your story. One page.</span><span>针对岗位的简历版本</span></footer>
+              </article>
+            </div>
+          </section>
+
+          <aside class="inspector-panel" aria-labelledby="inspector-heading">
+            <div class="inspector-title-row"><h2 id="inspector-heading">页面检查</h2><span class="check-counter" id="check-counter">A4</span></div>
+            <div class="fit-summary" id="fit-summary" data-state="checking">
+              <div class="fit-summary-heading"><span class="fit-icon" id="fit-icon" aria-hidden="true">…</span><strong id="fit-title">正在检查页面</strong></div>
+              <div class="fit-meter" aria-hidden="true"><span id="fit-meter-fill"></span></div>
+              <p id="fit-description">正在测量当前内容在单页中的占用。</p>
+            </div>
+
+            <div class="inspector-section">
+              <div class="inspector-section-heading"><h3>模板</h3><span class="small-caption">版式</span></div>
+              <div class="segmented-control" role="group" aria-label="简历模板">
+                <button type="button" class="selected" data-template-choice="standard" aria-pressed="true">标准</button>
+                <button type="button" data-template-choice="ats" aria-pressed="false">ATS 友好</button>
+              </div>
+              <p class="helper-text" id="template-description">双栏信息层级，适合快速浏览。</p>
+            </div>
+
+            <div class="inspector-section">
+              <div class="inspector-section-heading"><h3>主题色</h3><span class="small-caption">点选切换</span></div>
+              <div class="swatch-list" role="group" aria-label="主题色">
+                <button class="swatch selected" type="button" data-theme-choice="forest" aria-label="森林绿" title="森林绿" aria-pressed="true"><span></span></button>
+                <button class="swatch" type="button" data-theme-choice="ocean" aria-label="海湾蓝" title="海湾蓝" aria-pressed="false"><span></span></button>
+                <button class="swatch" type="button" data-theme-choice="clementine" aria-label="柑橘橙" title="柑橘橙" aria-pressed="false"><span></span></button>
+                <button class="swatch" type="button" data-theme-choice="plum" aria-label="梅子紫" title="梅子紫" aria-pressed="false"><span></span></button>
+              </div>
+            </div>
+
+            <div class="inspector-section priority-guide">
+              <div class="inspector-section-heading"><h3>一页适配</h3><span class="small-caption">A4 纵向</span></div>
+              <p>字号保持可读。若空间不足，请隐藏低优先级内容或精简描述；不会自动缩小文字。</p>
+              <div class="priority-legend"><span class="priority-high">高</span><span>优先保留</span><span class="priority-low">低</span><span>空间不足时优先取舍</span></div>
+            </div>
+
+            <div class="inspector-bottom-note"><span class="privacy-dot" aria-hidden="true"></span> 当前更改仅保存在此浏览器</div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
